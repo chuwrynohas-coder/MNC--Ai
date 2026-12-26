@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="MNC AI - Your intelligent study assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>MNC AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#151f33;--panel2:#202d46;--text:#f5f7ff;--muted:#aab7d0;--blue:#789cff;--line:#2b3b59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2b50 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1120ed;backdrop-filter:blur(12px);z-index:2}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#4167c8,#182c57);display:grid;place-items:center;font-size:12px;box-shadow:0 5px 20px #426bd944}
+button{border:0;border-radius:13px;padding:11px 14px;background:var(--panel2);color:var(--text);font-weight:650;font-size:14px}
+main{max-width:760px;margin:auto;padding:24px 16px 120px}.hero{padding:26px 4px 18px}.eyebrow{color:#91b0ff;font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:30px;line-height:1.15;margin:10px 0}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:20px 0}.tile{background:linear-gradient(145deg,#192742,#121b2d);border:1px solid var(--line);padding:17px;border-radius:18px;min-height:104px}.tile b{display:block;margin-top:12px}.tile span{font-size:22px}
+#chat{display:none;flex-direction:column;gap:12px;margin:16px 0}.bubble{max-width:92%;padding:13px 15px;border-radius:17px;white-space:pre-wrap;line-height:1.5}.user{align-self:flex-end;background:#29477e}.ai{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
+.composer{position:fixed;bottom:0;left:0;right:0;background:#0b1120f2;border-top:1px solid var(--line);padding:12px max(14px,calc((100vw - 740px)/2));display:flex;gap:8px;align-items:end}
+textarea{flex:1;resize:none;min-height:46px;max-height:130px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--text);padding:13px;font:inherit;outline:none}
+#send{background:#547de2;min-height:46px}#status{font-size:12px;color:var(--muted);padding:4px 2px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:18px}.sheet{width:100%;max-width:480px;background:#151f33;border:1px solid var(--line);border-radius:20px;padding:20px}.sheet input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0b1120;color:white;margin:10px 0}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.actions{display:flex;gap:8px;justify-content:flex-end}
+footer{text-align:center;color:#71809d;font-size:12px;margin-top:30px}
+@media(min-width:600px){.hero h1{font-size:38px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">MNC<br>AI</div>MNC AI</div><button id="settings">⚙ Settings</button></header>
+<main>
+<section class="hero" id="home"><div class="eyebrow">YOUR INTELLIGENT STUDY ASSISTANT</div><h1>Hello! What shall we<br>learn today?</h1><p>Ask in Bengali or English. Learn, solve and explore.</p></section>
+<div class="grid" id="tiles">
+<div class="tile" data-prompt="Help me study for SSC exams."><span>📚</span><b>Study Mode</b></div>
+<div class="tile" data-prompt="Explain this math problem step by step: "><span>➗</span><b>Math Solver</b></div>
+<div class="tile" data-prompt="Create a 10-question multiple choice quiz about: "><span>🧠</span><b>MCQ Practice</b></div>
+<div class="tile" data-prompt="Explain this topic simply: "><span>✨</span><b>Learn Anything</b></div>
+</div>
+<div id="status">Set your Gemini API key in Settings to start chatting.</div><section id="chat"></section>
+<footer>MNC AI · Midnight Premium Edition</footer>
+</main>
+<div class="composer"><textarea id="prompt" rows="1" placeholder="Message MNC AI..."></textarea><button id="send">Send ➤</button></div>
+<div class="modal" id="modal"><div class="sheet"><h2>Settings</h2><label for="key">Gemini API key</label><input id="key" type="password" placeholder="Paste your API key"><p>For personal testing only. This key is stored in this browser on this phone. Do not distribute this build with your key. A public app needs a secure backend proxy.</p><div class="actions"><button id="close">Cancel</button><button id="save">Save key</button></div><p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#9db8ff">Get a Gemini API key from Google AI Studio</a></p></div></div>
+<script>
+const $=s=>document.querySelector(s), chat=$('#chat'), status=$('#status');
+function add(text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
+$('#settings').onclick=()=>{$('#key').value=localStorage.getItem('mnc_gemini_key')||'';$('#modal').style.display='flex'};
+$('#close').onclick=()=>$('#modal').style.display='none';
+$('#save').onclick=()=>{localStorage.setItem('mnc_gemini_key',$('#key').value.trim());$('#modal').style.display='none';status.textContent='API key saved on this phone. Start chatting.'};
+$('#tiles').onclick=e=>{let t=e.target.closest('.tile');if(t){$('#prompt').value=t.dataset.prompt;$('#prompt').focus()}};
+async function send(){let q=$('#prompt').value.trim();if(!q)return;let key=localStorage.getItem('mnc_gemini_key');if(!key){status.textContent='Please add your Gemini API key in Settings first.';$('#settings').click();return}
+$('#prompt').value='';$('#home').style.display='none';$('#tiles').style.display='none';chat.style.display='flex';add(q,'user');let wait=add('Thinking…','ai');status.textContent='Connecting to Gemini…';$('#send').disabled=true;
+try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:q}]}]})});let data=await r.json();if(!r.ok)throw new Error(data.error?.message||'Request failed');let answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'No response received.';wait.textContent=answer;status.textContent='Ready';}catch(e){wait.textContent='Sorry, something went wrong: '+e.message;status.textContent='Check your internet connection and API key.'}finally{$('#send').disabled=false}}
+$('#send').onclick=send;$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

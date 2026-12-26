@@ -1,5 +1,9 @@
 # Samiul AI — Android project
 
+## Download MNC AI for Android
+
+Download [`MNC-AI.apk`](MNC-AI.apk), copy it to an Android phone, open it, and allow installation from your file manager when prompted. This is a debug-signed build for personal use.
+
 Native Android Java study assistant for class 9–10. This is source code, not an APK. No API key is included. Internet and a valid Gemini API key are required for AI answers. Each user supplies their own key in Settings. Keys are stored in app-private preferences, not encrypted; do not use a shared production key. Images and questions are sent to Google's Gemini API. The app does not save chat history or send prior turns; new chat clears the screen. Image selection uses the Android document picker. Answers can be selected and copied. Model availability and pricing depend on Google and your account.
 
 ## Build
