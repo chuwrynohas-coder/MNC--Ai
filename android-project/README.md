@@ -1,6 +1,6 @@
 # MNC AI Android project
 
-This project wraps the supplied MNC AI web app in an Android WebView.
+This project wraps the supplied MNC AI web app in an Android WebView. A debug-signed APK for personal testing is available at the repository root as [`MNC-AI.apk`](../MNC-AI.apk).
 
 ## Build an APK
 1. Install Android Studio (current stable) on a computer.
@@ -13,4 +13,4 @@ This project wraps the supplied MNC AI web app in an Android WebView.
 - The app requires internet access to call the Gemini API.
 - On first launch, open Settings in MNC AI and enter your own Gemini API key.
 - The current HTML stores that key in the app's WebView local storage on this device. Do not share an APK containing your personal key.
-- This is an Android Studio project, not a precompiled/signed APK. A computer with Android Studio/Android SDK is required to compile it.
+- The repository APK is debug-signed for personal testing. Create a release-signed APK in Android Studio for public distribution and protect the signing key.
